@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Pre-Period Energy Reset — LEANA Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:     #C9707A;
+    --rose-lt:  #F2DCDE;
+    --sage:     #7A9E8E;
+    --cream:    #FBF5F0;
+    --warm:     #EDE0D6;
+    --text:     #2E2320;
+    --muted:    #7A6B65;
+    --white:    #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--rose-lt);
+    padding: 14px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav span {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    letter-spacing: .08em;
+    color: var(--rose);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #F9EEE9 0%, #F2DCDE 60%, #EDE0D6 100%);
+    padding: 64px 24px 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.15;
+    color: var(--text);
+    max-width: 720px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+
+  /* mockup image */
+  .hero-mockup {
+    max-width: 580px;
+    width: 100%;
+    margin: 0 auto 40px;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(46,35,32,.15);
+  }
+
+  /* price + CTA */
+  .price-block {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    max-width: 400px;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(46,35,32,.08);
+  }
+  .price-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-note { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    background: var(--rose);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    letter-spacing: .02em;
+  }
+  .cta-btn:hover { background: #b55f69; transform: translateY(-1px); }
+  .guarantee {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .proof-bar {
+    background: var(--sage);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .proof-item {
+    color: var(--white);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .proof-item strong { font-weight: 500; }
+
+  /* ── SECTION ── */
+  section { padding: 64px 24px; max-width: 800px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .section-body {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .pain-card {
+    background: var(--white);
+    border-left: 3px solid var(--rose);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .pain-card .pain-icon { font-size: 22px; margin-bottom: 8px; }
+  .pain-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .pain-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside-bg { background: var(--warm); border-radius: 20px; padding: 40px 32px; }
+  .inside-list { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+  .inside-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .check {
+    width: 22px;
+    height: 22px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── BONUSES ── */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .bonus-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--rose-lt);
+  }
+  .bonus-card .b-icon { font-size: 28px; margin-bottom: 10px; }
+  .bonus-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .bonus-card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .bonus-tag {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--rose-lt);
+    color: var(--rose);
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .testi-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid var(--rose-lt);
+  }
+  .stars { color: var(--rose); font-size: 14px; margin-bottom: 10px; }
+  .testi-text { font-size: 14px; color: var(--muted); line-height: 1.65; font-style: italic; margin-bottom: 14px; }
+  .testi-author { font-size: 12px; font-weight: 500; color: var(--text); }
+
+  /* ── CTA BOTTOM ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--rose) 0%, #a85560 100%);
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .cta-section p { color: rgba(255,255,255,.85); font-size: 15px; margin-bottom: 32px; }
+  .cta-btn-white {
+    display: inline-block;
+    background: var(--white);
+    color: var(--rose);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 16px 40px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+  }
+  footer strong { color: var(--rose-lt); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 16px 36px; }
+    section { padding: 48px 16px; }
+    .inside-bg { padding: 28px 20px; }
+    .price-block { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav><span>LEANA.store</span></nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">Digital Guide · Instant Download</span>
+  <h1>Stop Losing a Week of Your Life<br>to <em>Pre-Period Fatigue</em></h1>
+  <p class="hero-sub">A simple 7-day plan to reclaim your energy, mood, and focus — starting before your next cycle.</p>
+
+  <img src="Copie_de_Etsy_Printable_Shop__MOCKUP__2_.jpg" alt="The Pre-Period Energy Reset guide mockup" class="hero-mockup"/>
+
+  <div class="price-block">
+    <p class="price-label">Get instant access for only</p>
+    <p class="price-main">$9.99</p>
+    <p class="price-note">One-time payment · PDF Download · No subscription</p>
+    <a href="#" class="cta-btn">Yes, I Want My Energy Back →</a>
+    <p class="guarantee">🔒 Secure checkout · Instant delivery to your inbox</p>
+  </div>
+</div>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">⭐ <strong>4.9/5</strong> average rating</div>
+  <div class="proof-item">📥 <strong>Instant PDF</strong> download</div>
+  <div class="proof-item">💬 <strong>Women worldwide</strong> already inside</div>
+</div>
+
+<!-- PAIN SECTION -->
+<section>
+  <p class="section-eyebrow">Does this sound like you?</p>
+  <h2 class="section-title">Every month, the same exhausting week shows up uninvited.</h2>
+  <p class="section-body">You feel fine — then ovulation hits and everything falls apart. The energy crashes, the brain fog, the mood swings, the cravings. You're not broken. You're just missing a plan.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">😴</div>
+      <h4>Extreme Fatigue</h4>
+      <p>You're exhausted before the day even starts — and coffee stopped helping weeks ago.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🌫️</div>
+      <h4>Brain Fog</h4>
+      <p>Focusing feels impossible. You forget things, lose words, and feel disconnected.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">😤</div>
+      <h4>Mood Crashes</h4>
+      <p>Sudden sadness, irritability, or anxiety — for no clear reason.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🍫</div>
+      <h4>Unstoppable Cravings</h4>
+      <p>Sugar, carbs, chocolate — your body demands fuel and you can't say no.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section style="padding-top: 0;">
+  <div class="inside-bg">
+    <p class="section-eyebrow">What's Inside</p>
+    <h2 class="section-title">Everything you need to stop suffering and start feeling human again.</h2>
+    <ul class="inside-list">
+      <li><span class="check">✓</span><span><strong>The Luteal Phase explained simply</strong> — finally understand why the second half of your cycle feels so hard</span></li>
+      <li><span class="check">✓</span><span><strong>The 7-Day Pre-Period Energy Reset Plan</strong> — a day-by-day routine that fits your real life</span></li>
+      <li><span class="check">✓</span><span><strong>Foods that actually help</strong> — salmon, eggs, avocado, dark chocolate, and more — with a ready Luteal Phase grocery list</span></li>
+      <li><span class="check">✓</span><span><strong>Morning, afternoon & evening routines</strong> — simple habits that support your hormones without overhauling your life</span></li>
+      <li><span class="check">✓</span><span><strong>The 10 mistakes making fatigue worse</strong> — aggressive fasting, intense workouts, poor sleep... are you doing these?</span></li>
+      <li><span class="check">✓</span><span><strong>PMS vs PMDD</strong> — know when symptoms are severe and what to do about it</span></li>
+      <li><span class="check">✓</span><span><strong>Monthly energy tracker</strong> — track your cycle and finally see your patterns clearly</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section>
+  <p class="section-eyebrow">Included Free</p>
+  <h2 class="section-title">3 Bonus Printables — Yours to Keep</h2>
+
+  <div class="bonus-grid">
+    <div class="bonus-card">
+      <div class="b-icon">📋</div>
+      <h4>PMS Symptom Checklist</h4>
+      <p>Track all physical & emotional symptoms monthly to spot your patterns.</p>
+      <span class="bonus-tag">Printable PDF</span>
+    </div>
+    <div class="bonus-card">
+      <div class="b-icon">📊</div>
+      <h4>Cycle Energy Tracker</h4>
+      <p>Log mood, sleep, cravings & energy across your full cycle.</p>
+      <span class="bonus-tag">Printable PDF</span>
+    </div>
+    <div class="bonus-card">
+      <div class="b-icon">🛒</div>
+      <h4>Luteal Phase Grocery List</h4>
+      <p>Proteins, healthy fats, complex carbs & snacks — ready to print & shop.</p>
+      <span class="bonus-tag">Printable PDF</span>
+    </div>
+    <div class="bonus-card">
+      <div class="b-icon">✅</div>
+      <h4>7-Day Energy Reset Checklist</h4>
+      <p>Daily actions to follow every month — simple and clear.</p>
+      <span class="bonus-tag">Printable PDF</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top: 0;">
+  <p class="section-eyebrow">What Women Are Saying</p>
+  <h2 class="section-title">Real results from real women.</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I used to lose 7-10 days every month to fatigue and mood swings. After the first cycle using this plan, I actually felt like myself again before my period."</p>
+      <p class="testi-author">Sarah M. — 28</p>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The grocery list alone changed everything. I didn't realize how much I was making it worse with my diet. So simple but so effective."</p>
+      <p class="testi-author">Amina K. — 24</p>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Finally a guide that doesn't tell me to just 'exercise more and drink water'. Real advice that actually works for the luteal phase."</p>
+      <p class="testi-author">Priya L. — 31</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="cta-section">
+  <h2>Your next cycle doesn't have to knock you down.</h2>
+  <p>Get the full guide + 4 printable bonuses for one small investment in yourself.</p>
+  <a href="#" class="cta-btn-white">Get Instant Access for $9.99 →</a>
+  <p style="margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.65);">PDF delivered instantly · Works on any device · Print or use digitally</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>LEANA.store</strong> · Women's Wellness Digital Products<br/>
+  <span>© 2025 LEANA Store · All rights reserved</span>
+</footer>
+
+</body>
+</html>
